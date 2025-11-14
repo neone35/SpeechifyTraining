@@ -27,8 +27,11 @@ class MainVM @Inject constructor(
             GreetTypeKey.ANGRY -> {
                 currentGreeting.value = repo.getAngryGreeting()
             }
+            else -> {
+                currentGreeting.value = ""
+            }
         }
     }
 
-    fun currentGreeting() = currentGreeting.value as StateFlow<String>
+    fun currentGreeting() = currentGreeting as StateFlow<String>
 }

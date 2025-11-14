@@ -14,6 +14,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import com.arturmaslov.speechifytraining.ui.compose.Greeting
 import com.arturmaslov.speechifytraining.ui.theme.SpeechifyTrainingTheme
 import com.arturmaslov.speechifytraining.utils.GreetTypeKey
 import com.arturmaslov.speechifytraining.vm.MainVM
@@ -42,40 +43,5 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(
-    modifier: Modifier = Modifier,
-    text: String,
-    onGreetingChange: (GreetTypeKey) -> Unit
-) {
-    Text(
-        text = text,
-        modifier = modifier
-    )
-    Button(
-        onClick = { onGreetingChange(GreetTypeKey.ANGRY) },
-        modifier = modifier
-    ) {
-        Text(text = "Change to angry")
-    }
-    Button(
-        onClick = { onGreetingChange(GreetTypeKey.KOTLIN) },
-        modifier = modifier
-    ) {
-        Text(text = "Change to kotlin")
-    }
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    SpeechifyTrainingTheme {
-        Greeting(
-            text = "Android",
-            onGreetingChange = {}
-        )
     }
 }

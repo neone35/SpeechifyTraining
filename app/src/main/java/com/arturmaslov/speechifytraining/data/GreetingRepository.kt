@@ -11,7 +11,7 @@ class GreetingRepositoryImpl(
     }
 
     override fun getAngryGreeting(): String {
-        return "Hello, Kotlin!"
+        return "Hello, Shithole!"
     }
 }
 

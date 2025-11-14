@@ -7,6 +7,7 @@ enum class LoadStatus {
 }
 
 enum class GreetTypeKey {
+    NONE,
     KOTLIN,
     ANGRY,
 }
