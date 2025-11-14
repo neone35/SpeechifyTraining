@@ -14,9 +14,14 @@ class MainVM @Inject constructor(
 ) : ViewModel() {
 
     private val currentGreeting = MutableStateFlow("")
+    private val greetKeyCountMap = MutableStateFlow<Map<GreetTypeKey, Int>>(emptyMap())
 
     init {
         currentGreeting.value = repo.getKotlinGreeting()
+        greetKeyCountMap.value = mapOf(
+            GreetTypeKey.KOTLIN to 0,
+            GreetTypeKey.ANGRY to 0
+        )
     }
 
     fun setGreeting(whichKey: GreetTypeKey) {
@@ -33,5 +38,14 @@ class MainVM @Inject constructor(
         }
     }
 
+    fun increaseCounter(
+        whichKey: GreetTypeKey
+    ) {
+        val currentGreetKeyCount = greetKeyCountMap.value.toMutableMap()
+        currentGreetKeyCount[whichKey] = currentGreetKeyCount[whichKey]?.plus(1) ?: 0
+        greetKeyCountMap.value = currentGreetKeyCount
+    }
+
     fun currentGreeting() = currentGreeting as StateFlow<String>
+    fun greetKeyCountMap() = greetKeyCountMap as StateFlow<Map<GreetTypeKey, Int>>
 }

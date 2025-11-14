@@ -6,8 +6,8 @@ enum class LoadStatus {
     DONE
 }
 
-enum class GreetTypeKey {
-    NONE,
-    KOTLIN,
-    ANGRY,
+enum class GreetTypeKey(val value: String) {
+    NONE("none"),
+    KOTLIN("kotlin"),
+    ANGRY("angry"),
 }

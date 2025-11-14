@@ -18,7 +18,7 @@ fun GreetingPreview() {
     SpeechifyTrainingTheme {
         Greeting(
             text = "Android",
-            onGreetingChange = {}
+            onButtonPress = {}
         )
     }
 }
@@ -27,11 +27,10 @@ fun GreetingPreview() {
 fun Greeting(
     modifier: Modifier = Modifier,
     text: String,
-    onGreetingChange: (GreetTypeKey) -> Unit
+    onButtonPress: (GreetTypeKey) -> Unit
 ) {
     Column(
-        modifier = modifier
-            .fillMaxSize(),
+        modifier = modifier,
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
@@ -41,7 +40,7 @@ fun Greeting(
         )
         Button(
             onClick = {
-                onGreetingChange(GreetTypeKey.ANGRY)
+                onButtonPress(GreetTypeKey.ANGRY)
             },
             modifier = modifier
         ) {
@@ -49,7 +48,7 @@ fun Greeting(
         }
         Button(
             onClick = {
-                onGreetingChange(GreetTypeKey.KOTLIN)
+                onButtonPress(GreetTypeKey.KOTLIN)
             },
             modifier = modifier
         ) {
