@@ -5,3 +5,8 @@ enum class LoadStatus {
     ERROR,
     DONE
 }
+
+enum class GreetTypeKey {
+    KOTLIN,
+    ANGRY,
+}

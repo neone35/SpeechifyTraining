@@ -6,11 +6,16 @@ abstract class GreetingRepository(
 class GreetingRepositoryImpl(
 ) : GreetingRepository() {
 
-    override fun getGreeting(): String {
+    override fun getKotlinGreeting(): String {
+        return "Hello, Kotlin!"
+    }
+
+    override fun getAngryGreeting(): String {
         return "Hello, Kotlin!"
     }
 }
 
 interface GreetingData {
-    fun getGreeting(): String
+    fun getKotlinGreeting(): String
+    fun getAngryGreeting(): String
 }
