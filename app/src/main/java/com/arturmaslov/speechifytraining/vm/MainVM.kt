@@ -33,7 +33,7 @@ class MainVM @Inject constructor(
                 currentGreeting.value = repo.getAngryGreeting()
             }
             else -> {
-                currentGreeting.value = ""
+                currentGreeting.value = "-"
             }
         }
     }
